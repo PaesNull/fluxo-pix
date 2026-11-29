@@ -1,0 +1,52 @@
+<!doctype html>
+<html lang="pt-BR" data-theme="dark">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1" />
+    <meta name="theme-color" content="#103743" />
+    <title>Fluxo · Painel Pix</title>
+    <link rel="icon" href="data:," />
+    <link rel="stylesheet" href="/assets/panel.css" />
+    <link rel="stylesheet" href="/assets/theme.css" />
+    <script type="module" src="/assets/panel.js"></script>
+  </head>
+  <body>
+    <a class="skip" href="#main">Ir para o conteúdo</a>
+    <aside id="rail">
+      <div class="brand">
+        <span class="brandmark" aria-hidden="true"><i></i><i></i><i></i></span>fluxo<span
+          class="brandpix"
+          >PIX</span
+        >
+      </div>
+      <nav aria-label="Navegação principal" id="nav"></nav>
+      <div class="railfoot">
+        <span class="avatar" id="avatar">VE</span>
+        <div><strong id="who">Vendedor</strong><small id="context">Área do vendedor</small></div>
+      </div>
+    </aside>
+    <div class="workspace">
+      <header>
+        <button
+          id="menu"
+          class="iconbutton"
+          aria-label="Abrir menu"
+          aria-controls="rail"
+          aria-expanded="false"
+        >
+          ☰
+        </button>
+        <div class="crumb">
+          <span id="scope">Loja</span> <span>/</span> <strong id="crumb">Visão geral</strong>
+        </div>
+        <div class="env"><i></i>Sandbox</div>
+        <button class="iconbutton theme-button" id="theme" title="Ativar tema claro" aria-label="Ativar tema claro">☀</button>
+        <a id="alternate" class="area-link" href="/administracao">Administração</a
+        ><button hidden class="link" id="signout">Sair</button>
+      </header>
+      <main id="main" tabindex="-1"><p>Carregando painel…</p></main>
+    </div>
+    <dialog id="modal"><div id="dialog-content"></div></dialog>
+    <div id="toast" role="status" aria-live="polite"></div>
+  </body>
+</html>

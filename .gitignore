@@ -1,0 +1,16 @@
+.env
+.env.*
+!.env.example
+node_modules/
+dist/
+*.pem
+*.key
+*.p12
+*.pfx
+*.log
+*.dump
+*.aof
+dump.rdb
+pg-data/
+work/
+outputs/

@@ -1,0 +1,39 @@
+.theme-button { font-family: 'Segoe UI Symbol',sans-serif; }
+@media screen {
+  :root[data-theme="dark"] {
+    color-scheme: dark;
+    --bg: #090e14; --paper: #101a23; --rail: #0b151e;
+    --ink: #f0f5f7; --muted: #a1b2c0; --faint: #273641;
+    --green: #6ce6b8; --shadow: 0 4px 18px #0000001f;
+  }
+  [data-theme="dark"] body {background:radial-gradient(ellipse at 85% 0%,#101e2c 0,transparent 45%),var(--bg);min-height:100vh}
+  [data-theme="dark"] #rail {border-right:1px solid #24343e}
+  [data-theme="dark"] header {background:#0c141d}
+  [data-theme="dark"] nav a.active {background:#123c39;color:#93f1cf;box-shadow:inset 3px 0 #50dbac}
+  [data-theme="dark"] nav a:hover {background:#192e3b}
+  [data-theme="dark"] .hero {background:linear-gradient(120deg,#123844,#0c303c);border-color:#315461}
+  [data-theme="dark"] .contours {opacity:.43}
+  [data-theme="dark"] .iconbox {background:#173c33;color:#76eac1}
+  [data-theme="dark"] .iconbox.blue {background:#1b344b;color:#95c4ff}
+  [data-theme="dark"] .env,[data-theme="dark"] .pill.paid,[data-theme="dark"] .pill.active {color:#8aefc4;background:#123329;border-color:#285043}
+  [data-theme="dark"] .button {background:#2968bf;color:white}
+  [data-theme="dark"] .button:hover {background:#3073cb}
+  [data-theme="dark"] .secondary,[data-theme="dark"] .iconbutton,[data-theme="dark"] input,[data-theme="dark"] select {color:var(--ink);background-color:#14212b;border-color:#3c4e5b}
+  [data-theme="dark"] .secondary:hover,[data-theme="dark"] .iconbutton:hover {background:#233543}
+  [data-theme="dark"] .period,[data-theme="dark"] th {background:#16232e}
+  [data-theme="dark"] .tab[aria-pressed="true"] {color:#d0e7fa;background:#294052}
+  [data-theme="dark"] .tab:hover {background:#203847}
+  [data-theme="dark"] td {border-color:var(--faint)}
+  [data-theme="dark"] .pill {color:#cfdae5;background:#293c49}
+  [data-theme="dark"] .pill.pending,[data-theme="dark"] .pill.creating {color:#f6d68b;background:#3b301d}
+  [data-theme="dark"] .pill.review {color:#ffb3a7;background:#402621}
+  [data-theme="dark"] .positive {color:#70e8b9}
+  [data-theme="dark"] .error {color:#ffb4a7}
+  [data-theme="dark"] dialog {background:#14212b;border:1px solid #344855}
+  [data-theme="dark"] dialog::backdrop {background:#03090ed6}
+  [data-theme="dark"] .accessbox {border-top:3px solid #3874b8}
+  [data-theme="dark"] .skip {background:var(--paper);color:var(--ink)}
+}
+@media(max-width:540px) {
+  header {gap:8px} header .crumb {display:none} .area-link {font-size:.78rem}
+}

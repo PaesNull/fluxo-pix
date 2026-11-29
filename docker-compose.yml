@@ -1,0 +1,60 @@
+name: gateway-pix
+x-runtime: &runtime
+  build: .
+  env_file: .env
+  environment:
+    DATABASE_URL: postgresql://pix:${POSTGRES_PASSWORD:?gere .env}@postgres:5432/pix
+    REDIS_URL: redis://:${REDIS_PASSWORD:?gere .env}@redis:6379
+  init: true
+services:
+  postgres:
+    image: postgres:16-alpine
+    environment:
+      POSTGRES_USER: pix
+      POSTGRES_DB: pix
+      POSTGRES_PASSWORD: ${POSTGRES_PASSWORD:?gere .env}
+    ports: ["127.0.0.1:5432:5432"]
+    volumes:
+      - pgdata:/var/lib/postgresql/data
+      - ./sql/001_gateway.sql:/docker-entrypoint-initdb.d/001_gateway.sql:ro
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -h 127.0.0.1 -U pix -d pix"]
+      interval: 5s
+      timeout: 3s
+      retries: 20
+    restart: unless-stopped
+  redis:
+    image: redis:7-alpine
+    environment:
+      REDISCLI_AUTH: ${REDIS_PASSWORD:?gere .env}
+    command: ["redis-server","--appendonly","yes","--requirepass","${REDIS_PASSWORD:?gere .env}"]
+    ports: ["127.0.0.1:6379:6379"]
+    volumes: [redisdata:/data]
+    healthcheck:
+      test: ["CMD","redis-cli","ping"]
+      interval: 5s
+      timeout: 3s
+      retries: 20
+    restart: unless-stopped
+  bootstrap:
+    <<: *runtime
+    command: ["node","dist/bootstrap.js"]
+    depends_on:
+      postgres: {condition: service_healthy}
+  api:
+    <<: *runtime
+    ports: ["127.0.0.1:3000:3000"]
+    depends_on:
+      bootstrap: {condition: service_completed_successfully}
+      redis: {condition: service_healthy}
+    restart: unless-stopped
+  worker:
+    <<: *runtime
+    command: ["node","dist/worker.js"]
+    depends_on:
+      bootstrap: {condition: service_completed_successfully}
+      redis: {condition: service_healthy}
+    restart: unless-stopped
+volumes:
+  pgdata:
+  redisdata:
